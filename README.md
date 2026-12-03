@@ -1,12 +1,12 @@
 # AI Innovative App Design
 
-Three product prototypes for exploring how people shop, plan workouts, and try on outfits. Start with the shopping demo if you want to try one locally without model credentials.
+Three product prototypes for exploring shopping recommendations, fitness advice, and virtual try-on tasks. Start with the shopping demo if you want to try one locally without model credentials.
 
 | Prototype | What you can explore | Project guide |
 | --- | --- | --- |
 | Need-first shopping guide | Describe what you need in Chinese and get suggestions from a sample catalogue. The demo uses keyword rules, not a live AI model or live prices. | [Shopping guide](AI需求购物导购/README.md) |
-| Fitness coach | Explore workout and nutrition flows in an Expo app with a separate NestJS API. The backend setup uses PostgreSQL and Redis. | [Fitness guide](AI运动健康/README.md) |
-| Virtual outfit try-on | Explore the task submission and progress flow. The current API simulates generation and returns an external placeholder image, not a generated try-on. | [Outfit guide](AI情绪运动教练/ai-outfit-assistant/README.md) |
+| Fitness coach | Expo screens for diet, activity statistics, and coach chat. The separate NestJS API uses PostgreSQL and Redis. The workout logging screen is not connected. | [Fitness project notes](AI运动健康/README.md) |
+| Virtual outfit try-on | Inspect the authenticated backend task flow. It simulates progress and returns an external placeholder image. The frontend upload controls are not wired, and the project guide's configuration templates are missing. | [Backend smoke test](AI情绪运动教练/ai-outfit-assistant/backend/tests/test_app_smoke.py) and [task tests](AI情绪运动教练/ai-outfit-assistant/backend/tests/test_tryon_security.py) |
 
 ## Try the shopping demo
 
@@ -35,12 +35,12 @@ There is no single command to start all three prototypes. The root `npm test` ru
 
 | Directory | Checks |
 | --- | --- |
-| `AI需求购物导购/backend` | `python3 test_logic.py` and `python3 -m unittest discover -s . -p 'test_api.py' -v` after installing Python dependencies |
+| `AI需求购物导购/backend` | `python3 test_logic.py` and `python3 -m unittest -v test_api test_api_http` after installing `requirements.txt` |
 | `AI需求购物导购/frontend` | `node --test chat.test.cjs` with Node.js 18 or newer; no package install needed |
 | `AI运动健康/backend` | `npm run build`, `npm test -- --runInBand`, `npm run lint -- --no-fix` |
 | `AI运动健康/frontend` | `npm test -- --runInBand`, `npm run lint` |
 | `AI情绪运动教练/ai-outfit-assistant/frontend` | `npm run build`, `npm run lint` |
 
-The shopping unit tests exercise input handling and client behavior without starting a server. They do not verify browser rendering, CORS, or a running API. The [fitness backend workflow](.github/workflows/fitness-backend.yml) and [fitness frontend workflow](.github/workflows/fitness-frontend.yml) specify the CI setup, including Node.js 22.
+The shopping backend HTTP tests exercise the ASGI routes in process. The frontend tests exercise client behavior without a browser. Neither replaces a browser trial with both local services running. The [fitness backend workflow](.github/workflows/fitness-backend.yml) and [fitness frontend workflow](.github/workflows/fitness-frontend.yml) specify the CI setup, including Node.js 22.
 
 These are product experiments, not production services. See the [security policy](SECURITY.md) and [MIT license](LICENSE).
