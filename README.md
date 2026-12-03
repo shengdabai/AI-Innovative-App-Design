@@ -10,11 +10,11 @@ Three product prototypes for exploring shopping recommendations, fitness advice,
 
 ## Try the shopping demo
 
-From the repository root, start the Python API in one terminal:
+Use Python 3.12 for the shopping backend. From the repository root, start the API in one terminal:
 
 ```bash
 cd AI需求购物导购/backend
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
