@@ -29,7 +29,7 @@ jobs:
         working-directory: AI运动健康/backend
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
